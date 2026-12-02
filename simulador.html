@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador Interativo — Laboratório Virtual CIEC</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/accessibility.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header id="ciec-header" class="ciec-header"></header>
+
+    <main id="main-content" class="main-content" tabindex="-1">
+      <div class="sim-nav-bar">
+        <div class="nav-group-left">
+          <a class="btn-back" href="index.html">&larr; Voltar ao Mosaico</a>
+          <a class="btn-quiz-nav" href="desafios.html">🎯 Desafios &amp; Jogos</a>
+        </div>
+        <div id="sim-tabs" class="sim-method-tabs" role="tablist" aria-label="Escolher simulador"></div>
+      </div>
+
+      <section class="sim-header-card">
+        <div>
+          <h2 id="sim-title">Simulador</h2>
+          <p id="sim-goal">Carregando objetivo experimental...</p>
+        </div>
+        <button id="sim-reset-btn" class="btn-reset" type="button">🔄 Reiniciar Experimento</button>
+      </section>
+
+      <section class="sim-workspace">
+        <div class="sim-canvas-wrap">
+          <canvas id="sim-canvas" class="sim-canvas"></canvas>
+        </div>
+
+        <aside class="sim-sidebar">
+          <div class="sim-panel">
+            <h3>🎛️ Controles da Bancada</h3>
+            <div id="sim-controls"></div>
+          </div>
+
+          <div id="sim-feedback" class="sim-feedback sim-feedback--info" aria-live="polite" aria-atomic="true">
+            <strong>Orientação</strong>
+            <span id="sim-feedback-text">Interaja com os instrumentos na bancada.</span>
+          </div>
+
+          <div id="sim-stats" class="sim-stats"></div>
+        </aside>
+      </section>
+    </main>
+
+    <footer id="ciec-footer" class="ciec-footer"></footer>
+  </div>
+
+  <script src="js/logos-data.js"></script>
+  <script src="js/logos.js"></script>
+  <script src="js/methods-data.js"></script>
+  <script src="js/sfx-data.js"></script>
+  <script src="js/sfx.js"></script>
+  <script src="js/simulators.js"></script>
+  <script src="js/audio-data.js"></script>
+  <script src="js/accessibility.js"></script>
+</body>
+</html>

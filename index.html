@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Métodos de Separação de Misturas — Laboratório Virtual CIEC</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/accessibility.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Cabeçalho Oficial CIEC / Governo da Bahia -->
+    <header id="ciec-header" class="ciec-header"></header>
+
+    <main id="main-content" class="main-content" tabindex="-1">
+      <section class="intro-bar">
+        <div class="intro-text">
+          <h2>Métodos de Separação de Misturas</h2>
+          <p>
+            Observe as animações no mosaico abaixo e <strong>clique em qualquer método</strong> para ver a explicação científica completa e acessar seu <strong>simulador interativo</strong>.
+          </p>
+          <div class="intro-audio-wrap">
+            <button id="intro-audio-btn" class="a11y-welcome-audio-btn" type="button">
+              🎙️ Ouvir Boas-vindas (Prof. Leonardo Nunes)
+            </button>
+            <a class="btn-quiz-cta" href="desafios.html">🎯 Desafios &amp; Jogos Interativos</a>
+            <span class="a11y-audio-status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="filter-pills" role="group" aria-label="Filtrar por tipo de mistura">
+          <button class="filter-pill active" type="button" data-filter="all">Todos (8)</button>
+          <button class="filter-pill" type="button" data-filter="heterogenea">Misturas Heterogêneas (6)</button>
+          <button class="filter-pill" type="button" data-filter="homogenea">Misturas Homogêneas (2)</button>
+        </div>
+      </section>
+
+      <!-- Grid em Estilo Mosaico -->
+      <section id="mosaic-grid" class="mosaic-grid" aria-label="Mosaico de métodos de separação"></section>
+    </main>
+
+    <!-- Rodapé Oficial CIEC / Governo da Bahia -->
+    <footer id="ciec-footer" class="ciec-footer"></footer>
+  </div>
+
+  <!-- Modal Explicativo Didático -->
+  <div id="method-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-header-info">
+          <h3 id="modal-title">Método</h3>
+          <span id="modal-category-badge" class="modal-mix-badge">Mistura</span>
+        </div>
+        <button id="modal-close" class="modal-close" type="button" aria-label="Fechar janela">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- BOTÃO DO SIMULADOR SEMPRE ACIMA DO TEXTO EXPLICATIVO -->
+        <div class="simulator-cta-bar">
+          <a id="modal-sim-btn" class="btn-simulador-hero" href="simulador.html?metodo=filtracao">
+            🔬 ABRIR SIMULADOR INTERATIVO DESTE MÉTODO &rarr;
+          </a>
+          <a class="btn-quiz-modal" href="desafios.html">
+            🎯 Testar Conhecimentos nos Desafios &amp; Jogos (Quiz, Forca, Caça-Palavras e 4 Imagens) &rarr;
+          </a>
+        </div>
+
+        <div class="modal-sections">
+          <article class="info-box info-box--full">
+            <h4>📘 O que é</h4>
+            <p id="modal-summary"></p>
+          </article>
+
+          <article class="info-box info-box--highlight">
+            <h4>⚛️ Princípio Físico</h4>
+            <p id="modal-principle"></p>
+          </article>
+
+          <article class="info-box">
+            <h4>🧪 Materiais Utilizados</h4>
+            <ul id="modal-materials"></ul>
+          </article>
+
+          <article class="info-box">
+            <h4>🔬 Como Funciona na Prática</h4>
+            <ol id="modal-steps"></ol>
+          </article>
+
+          <article class="info-box">
+            <h4>🌍 Onde Encontramos no Dia a Dia</h4>
+            <ul id="modal-examples"></ul>
+          </article>
+
+          <article class="info-box info-box--full" style="background:#fffbeb; border-color:#fde68a;">
+            <h4>⚠️ Atenção e Cuidados no Laboratório</h4>
+            <p id="modal-safety"></p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/logos-data.js"></script>
+  <script src="js/logos.js"></script>
+  <script src="js/methods-data.js"></script>
+  <script src="js/cards-data.js"></script>
+  <script src="js/mosaic-animations.js"></script>
+  <script>
+    (function () {
+      const grid = document.getElementById("mosaic-grid");
+      const filterButtons = Array.from(document.querySelectorAll(".filter-pill"));
+      const modal = document.getElementById("method-modal");
+      const modalClose = document.getElementById("modal-close");
+
+      function renderMosaic(filter) {
+        const items = (window.SEPARATION_METHODS || []).filter(
+          (m) => filter === "all" || m.category === filter
+        );
+
+        grid.innerHTML = items
+          .map((m) => {
+            const featuredClass = filter === "all" && m.featured ? "mosaic-card--featured" : "";
+            const homoClass = m.category === "homogenea" ? "mix-tag--homo" : "";
+            return `
+              <button
+                type="button"
+                class="mosaic-card ${featuredClass}"
+                data-method="${m.id}"
+                aria-label="Abrir explicação e simulador de ${m.title}"
+              >
+                <div class="mosaic-stage" style="background: ${m.cardBg};">
+                  <div class="mosaic-badges">
+                    <span class="mix-tag ${homoClass}">${m.categoryLabel}</span>
+                    <span class="gif-pill"><span class="gif-dot"></span>GIF</span>
+                  </div>
+                  <canvas class="mosaic-canvas" data-anim="${m.id}"></canvas>
+                </div>
+                <div class="mosaic-body">
+                  <h3 class="mosaic-title">${m.title}</h3>
+                  <p class="mosaic-subtitle">${m.subtitle}</p>
+                  <span class="mosaic-cta">Clique para explicação e simulador &rarr;</span>
+                </div>
+              </button>
+            `;
+          })
+          .join("");
+
+        grid.querySelectorAll(".mosaic-card").forEach((card) => {
+          card.addEventListener("click", () => openModal(card.dataset.method));
+        });
+
+        window.startMosaicAnimations();
+      }
+
+      function fillList(el, items) {
+        el.innerHTML = items.map((item) => `<li>${item}</li>`).join("");
+      }
+
+      function openModal(methodId) {
+        const method = (window.SEPARATION_METHODS || []).find((m) => m.id === methodId);
+        if (!method) return;
+
+        modal.dataset.methodId = method.id;
+        document.getElementById("modal-title").textContent = method.title;
+        document.getElementById("modal-category-badge").textContent = method.categoryLabel;
+        document.getElementById("modal-sim-btn").href = `simulador.html?metodo=${encodeURIComponent(method.id)}`;
+        document.getElementById("modal-summary").textContent = method.summary;
+        document.getElementById("modal-principle").textContent = method.principle;
+        document.getElementById("modal-safety").textContent = method.safetyNote;
+        fillList(document.getElementById("modal-materials"), method.materials);
+        fillList(document.getElementById("modal-steps"), method.steps);
+        fillList(document.getElementById("modal-examples"), method.dailyExamples);
+
+        modal.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal() {
+        modal.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderMosaic(btn.dataset.filter);
+        });
+      });
+
+      modalClose.addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+      });
+
+      renderMosaic("all");
+    })();
+  </script>
+  <script src="js/audio-data.js"></script>
+  <script src="js/accessibility.js"></script>
+</body>
+</html>
