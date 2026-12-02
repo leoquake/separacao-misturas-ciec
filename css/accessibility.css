@@ -1,0 +1,909 @@
+/* ==========================================================================
+   CIEC — Módulo de Acessibilidade Web 100% Offline (WCAG AAA)
+   Barra Superior, Central de Acessibilidade, Alto Contraste, Fonte,
+   Dislexia + Régua de Leitura, Daltonismo, Movimento Reduzido e Áudio TTS
+   ========================================================================== */
+
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* ---------------- SKIP LINKS (VISÍVEIS AO FOCAR VIA TECLADO) ---------------- */
+.a11y-skip-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.a11y-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  background: #facc15;
+  color: #000000;
+  font-weight: 800;
+  font-size: 0.84rem;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 3px solid #102452;
+  text-decoration: none;
+  z-index: 3000;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+.a11y-skip-link:focus,
+.a11y-skip-link:focus-visible {
+  position: static;
+  left: auto;
+  top: auto;
+  outline: 3px solid #facc15;
+  outline-offset: 2px;
+}
+
+/* ---------------- BARRA SUPERIOR INSTITUCIONAL DE ACESSIBILIDADE ---------------- */
+.a11y-topbar {
+  background: #102452;
+  color: #ffffff;
+  padding: 9px 28px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 3px solid #d31920;
+  font-size: 0.84rem;
+}
+
+.a11y-topbar-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.a11y-topbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.a11y-hero-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #facc15;
+  color: #0f172a;
+  border: 2px solid #fde047;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+
+.a11y-hero-btn:hover {
+  background: #fde047;
+  transform: translateY(-1px);
+}
+
+.a11y-hero-btn[aria-expanded="true"] {
+  background: #ffffff;
+  color: #102452;
+  border-color: #facc15;
+}
+
+.a11y-active-badge {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  background: #15803d;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+
+.a11y-hero-btn.has-active .a11y-active-badge {
+  display: inline-flex;
+}
+
+.a11y-quick-btn {
+  appearance: none;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.a11y-quick-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: #facc15;
+}
+
+.a11y-quick-btn[aria-pressed="true"] {
+  background: #facc15;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+/* Foco visível universal aprimorado */
+.a11y-topbar :focus-visible,
+.a11y-panel :focus-visible,
+.a11y-modal-audio-bar :focus-visible,
+.sim-header-actions :focus-visible,
+.sim-a11y-box :focus-visible {
+  outline: 3px solid #facc15;
+  outline-offset: 2px;
+}
+
+/* ---------------- PAINEL / CENTRAL DE ACESSIBILIDADE ---------------- */
+.a11y-panel {
+  background: #f1f5f9;
+  color: #0f172a;
+  border-bottom: 2px solid #cbd5e1;
+  padding: 18px 28px;
+}
+
+.a11y-panel[hidden] {
+  display: none;
+}
+
+.a11y-panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.a11y-panel-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #1a3673;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.a11y-panel-close {
+  appearance: none;
+  background: #ffffff;
+  color: #1a3673;
+  border: 1.5px solid #94a3b8;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.a11y-panel-close:hover {
+  background: #1a3673;
+  color: #ffffff;
+  border-color: #1a3673;
+}
+
+.a11y-panel-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.a11y-group {
+  background: #ffffff;
+  border: 1.5px solid #dbe3ef;
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.a11y-group h3 {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #1a3673;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.a11y-toggle-btn {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: #f8fafc;
+  color: #1e293b;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.a11y-toggle-btn:hover {
+  border-color: #1a3673;
+  background: #eef4ff;
+}
+
+.a11y-toggle-btn[aria-pressed="true"] {
+  background: #1a3673;
+  color: #ffffff;
+  border-color: #1a3673;
+}
+
+.a11y-state-pill {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #334155;
+  flex-shrink: 0;
+}
+
+.a11y-toggle-btn[aria-pressed="true"] .a11y-state-pill {
+  background: #facc15;
+  color: #000000;
+}
+
+.a11y-font-options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+
+.a11y-font-btn {
+  appearance: none;
+  background: #f8fafc;
+  color: #1e293b;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 7px;
+  padding: 7px 4px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.a11y-font-btn:hover {
+  border-color: #1a3673;
+  background: #eef4ff;
+}
+
+.a11y-font-btn[aria-pressed="true"] {
+  background: #1a3673;
+  color: #ffffff;
+  border-color: #1a3673;
+}
+
+.a11y-select-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #475569;
+  display: block;
+}
+
+.a11y-select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 0.83rem;
+  font-weight: 600;
+}
+
+.a11y-audio-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+}
+
+.a11y-action-btn {
+  appearance: none;
+  background: #eef4ff;
+  color: #1a3673;
+  border: 1.5px solid #93c5fd;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.a11y-action-btn:hover {
+  background: #1a3673;
+  color: #ffffff;
+  border-color: #1a3673;
+}
+
+.a11y-action-btn--stop {
+  background: #fef2f2;
+  color: #b91c1c;
+  border-color: #fca5a5;
+}
+
+.a11y-action-btn--stop:hover {
+  background: #b91c1c;
+  color: #ffffff;
+  border-color: #b91c1c;
+}
+
+.a11y-panel-footer {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #cbd5e1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  color: #334155;
+}
+
+.a11y-shortcuts-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.a11y-shortcuts-list kbd {
+  background: #ffffff;
+  border: 1px solid #94a3b8;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: Consolas, monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.a11y-reset-btn {
+  appearance: none;
+  background: #ffffff;
+  color: #b91c1c;
+  border: 1.5px solid #fca5a5;
+  border-radius: 8px;
+  padding: 7px 13px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.a11y-reset-btn:hover {
+  background: #b91c1c;
+  color: #ffffff;
+  border-color: #b91c1c;
+}
+
+/* ---------------- BOTÕES DE ÁUDIO NO MODAL, MOSAICO E SIMULADOR ---------------- */
+.intro-audio-wrap {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.a11y-welcome-audio-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(90deg, #1a3673 0%, #264ea3 100%);
+  color: #ffffff;
+  border: 1.5px solid #1a3673;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(26, 54, 115, 0.18);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.a11y-welcome-audio-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(26, 54, 115, 0.25);
+}
+
+.a11y-modal-audio-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  background: #eff6ff;
+  border: 1.5px solid #bfdbfe;
+  border-radius: 12px;
+}
+
+.a11y-voice-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  background: #ffffff;
+  color: #1a3673;
+  border: 1px solid #93c5fd;
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.a11y-audio-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.a11y-audio-progress-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.a11y-audio-progress {
+  flex: 1 1 180px;
+  height: 7px;
+  background: #dbeafe;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.a11y-audio-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #d31920 0%, #1a3673 100%);
+  border-radius: 999px;
+  transition: width 0.12s linear;
+}
+
+.a11y-audio-time {
+  font-family: Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #1e3a8a;
+}
+
+.a11y-speed-btn,
+.a11y-sim-autospeak-btn {
+  appearance: none;
+  background: #ffffff;
+  color: #1a3673;
+  border: 1.5px solid #93c5fd;
+  border-radius: 8px;
+  padding: 7px 11px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.a11y-speed-btn[aria-pressed="true"],
+.a11y-sim-autospeak-btn[aria-pressed="true"] {
+  background: #15803d;
+  color: #ffffff;
+  border-color: #15803d;
+}
+
+.a11y-audio-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #1a3673;
+  color: #ffffff;
+  border: 1.5px solid #1a3673;
+  border-radius: 8px;
+  padding: 8px 13px;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.a11y-audio-btn:hover {
+  background: #102452;
+}
+
+.a11y-audio-btn--stop {
+  background: #ffffff;
+  color: #b91c1c;
+  border-color: #fca5a5;
+}
+
+.a11y-audio-btn--stop:hover {
+  background: #b91c1c;
+  color: #ffffff;
+  border-color: #b91c1c;
+}
+
+.a11y-audio-status {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #334155;
+  margin-left: auto;
+}
+
+.sim-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------------- CONTROLES ACESSÍVEIS DE TECLADO NOS SIMULADORES ---------------- */
+.sim-a11y-box {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #cbd5e1;
+}
+
+.sim-a11y-title {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #1a3673;
+}
+
+.sim-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.sim-slot-btn {
+  appearance: none;
+  background: #ffffff;
+  color: #1e293b;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 7px 6px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+}
+
+.sim-slot-btn:hover {
+  border-color: #1a3673;
+  background: #eef4ff;
+}
+
+.sim-slot-btn.is-occupied {
+  background: #dbeafe;
+  border-color: #1a3673;
+  color: #102452;
+}
+
+/* ---------------- TAMANHO DA FONTE ---------------- */
+html.a11y-font-90 {
+  font-size: 90%;
+}
+
+html.a11y-font-100 {
+  font-size: 100%;
+}
+
+html.a11y-font-115 {
+  font-size: 115%;
+}
+
+html.a11y-font-130 {
+  font-size: 130%;
+}
+
+/* ---------------- MODO LEITURA FÁCIL / DISLEXIA ---------------- */
+html.a11y-dyslexia body,
+html.a11y-dyslexia .main-content,
+html.a11y-dyslexia .modal-body,
+html.a11y-dyslexia .info-box,
+html.a11y-dyslexia .sim-feedback,
+html.a11y-dyslexia .sim-panel,
+html.a11y-dyslexia .mosaic-subtitle,
+html.a11y-dyslexia .intro-text p,
+html.a11y-dyslexia .a11y-panel {
+  font-family: Verdana, Arial, Tahoma, sans-serif !important;
+  letter-spacing: 0.04em !important;
+  word-spacing: 0.14em !important;
+  line-height: 1.75 !important;
+}
+
+html.a11y-dyslexia .mosaic-title,
+html.a11y-dyslexia .info-box h4,
+html.a11y-dyslexia .sim-header-card h2 {
+  letter-spacing: 0.03em !important;
+  line-height: 1.4 !important;
+}
+
+/* ---------------- RÉGUA / GUIA DE LEITURA ---------------- */
+.a11y-reading-guide {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 48px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 2500;
+  display: none;
+  background: rgba(250, 204, 21, 0.22);
+  border-top: 2px solid rgba(26, 54, 115, 0.72);
+  border-bottom: 2px solid rgba(26, 54, 115, 0.72);
+  box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.08);
+}
+
+html.a11y-reading-guide-on .a11y-reading-guide {
+  display: block;
+}
+
+/* ---------------- FILTROS PARA DALTONISMO (SVG OFFLINE) ---------------- */
+html.a11y-cb-protan_deuteran .page-shell,
+html.a11y-cb-protan_deuteran #method-modal {
+  filter: url(#a11y-filter-protan-deuteran);
+}
+
+html.a11y-cb-tritanopia .page-shell,
+html.a11y-cb-tritanopia #method-modal {
+  filter: url(#a11y-filter-tritanopia);
+}
+
+html.a11y-cb-grayscale .page-shell,
+html.a11y-cb-grayscale #method-modal {
+  filter: grayscale(100%);
+}
+
+/* ---------------- PAUSAR ANIMAÇÕES (MOVIMENTO REDUZIDO) ---------------- */
+html.a11y-reduce-motion *,
+html.a11y-reduce-motion *::before,
+html.a11y-reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gif-dot {
+    animation: none !important;
+  }
+}
+
+/* ---------------- ALTO CONTRASTE (WCAG AAA) ---------------- */
+html.a11y-high-contrast,
+html.a11y-high-contrast body {
+  background: #000000 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+}
+
+html.a11y-high-contrast .page-shell,
+html.a11y-high-contrast .ciec-header,
+html.a11y-high-contrast .ciec-footer,
+html.a11y-high-contrast .main-content,
+html.a11y-high-contrast .a11y-panel,
+html.a11y-high-contrast .a11y-group,
+html.a11y-high-contrast .mosaic-card,
+html.a11y-high-contrast .mosaic-body,
+html.a11y-high-contrast .modal-dialog,
+html.a11y-high-contrast .modal-body,
+html.a11y-high-contrast .info-box,
+html.a11y-high-contrast .sim-header-card,
+html.a11y-high-contrast .sim-panel,
+html.a11y-high-contrast .sim-feedback,
+html.a11y-high-contrast .stat-chip,
+html.a11y-high-contrast .a11y-modal-audio-bar {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+html.a11y-high-contrast .page-shell {
+  border: 2px solid #ffffff !important;
+}
+
+html.a11y-high-contrast .a11y-topbar {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border-bottom: 2px solid #facc15 !important;
+}
+
+html.a11y-high-contrast .modal-header {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border-bottom: 3px solid #facc15 !important;
+}
+
+html.a11y-high-contrast .ciec-school-name,
+html.a11y-high-contrast .ciec-kicker,
+html.a11y-high-contrast .ciec-codes,
+html.a11y-high-contrast .header-details,
+html.a11y-high-contrast .header-signature,
+html.a11y-high-contrast .footer-signature,
+html.a11y-high-contrast .intro-text h2,
+html.a11y-high-contrast .intro-text p,
+html.a11y-high-contrast .mosaic-title,
+html.a11y-high-contrast .mosaic-subtitle,
+html.a11y-high-contrast .info-box h4,
+html.a11y-high-contrast .info-box p,
+html.a11y-high-contrast .info-box li,
+html.a11y-high-contrast .sim-header-card h2,
+html.a11y-high-contrast .sim-header-card p,
+html.a11y-high-contrast .sim-panel h3,
+html.a11y-high-contrast .control-label,
+html.a11y-high-contrast .sim-feedback strong,
+html.a11y-high-contrast .sim-feedback span,
+html.a11y-high-contrast .stat-chip span,
+html.a11y-high-contrast .stat-chip strong,
+html.a11y-high-contrast .a11y-panel-title,
+html.a11y-high-contrast .a11y-group h3,
+html.a11y-high-contrast .a11y-select-label,
+html.a11y-high-contrast .a11y-panel-footer,
+html.a11y-high-contrast .a11y-audio-status,
+html.a11y-high-contrast .a11y-audio-time,
+html.a11y-high-contrast .sim-a11y-title,
+html.a11y-high-contrast #sim-controls p {
+  color: #ffffff !important;
+}
+
+html.a11y-high-contrast .a11y-voice-badge {
+  background: #000000 !important;
+  color: #facc15 !important;
+  border: 1.5px solid #facc15 !important;
+}
+
+html.a11y-high-contrast .a11y-audio-progress {
+  background: #1e293b !important;
+  border: 1px solid #ffffff !important;
+}
+
+html.a11y-high-contrast .a11y-audio-progress-fill {
+  background: #facc15 !important;
+}
+
+html.a11y-high-contrast a,
+html.a11y-high-contrast .mosaic-cta {
+  color: #facc15 !important;
+}
+
+html.a11y-high-contrast .ciec-badge,
+html.a11y-high-contrast .modal-mix-badge {
+  background: #000000 !important;
+  color: #facc15 !important;
+  border: 1.5px solid #facc15 !important;
+}
+
+html.a11y-high-contrast .mosaic-card,
+html.a11y-high-contrast .modal-dialog,
+html.a11y-high-contrast .info-box,
+html.a11y-high-contrast .sim-canvas-wrap,
+html.a11y-high-contrast .sim-panel,
+html.a11y-high-contrast .sim-feedback,
+html.a11y-high-contrast .stat-chip {
+  border: 2px solid #ffffff !important;
+}
+
+html.a11y-high-contrast .sim-canvas {
+  border-top: 1px solid #ffffff;
+}
+
+html.a11y-high-contrast .mosaic-stage {
+  border-bottom: 2px solid #ffffff !important;
+}
+
+html.a11y-high-contrast .mix-tag,
+html.a11y-high-contrast .gif-pill {
+  background: #000000 !important;
+  color: #facc15 !important;
+  border: 1.5px solid #facc15 !important;
+}
+
+html.a11y-high-contrast button,
+html.a11y-high-contrast .btn-back,
+html.a11y-high-contrast .btn-simulador-hero,
+html.a11y-high-contrast select,
+html.a11y-high-contrast input {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+}
+
+html.a11y-high-contrast .filter-pill.active,
+html.a11y-high-contrast .sim-tab.active,
+html.a11y-high-contrast .a11y-hero-btn,
+html.a11y-high-contrast .a11y-quick-btn[aria-pressed="true"],
+html.a11y-high-contrast .a11y-toggle-btn[aria-pressed="true"],
+html.a11y-high-contrast .a11y-font-btn[aria-pressed="true"],
+html.a11y-high-contrast .a11y-speed-btn[aria-pressed="true"],
+html.a11y-high-contrast .a11y-sim-autospeak-btn[aria-pressed="true"],
+html.a11y-high-contrast .btn-simulador-hero,
+html.a11y-high-contrast .sim-slot-btn.is-occupied {
+  background: #facc15 !important;
+  color: #000000 !important;
+  border: 2px solid #facc15 !important;
+}
+
+html.a11y-high-contrast .a11y-toggle-btn[aria-pressed="true"] .a11y-state-pill {
+  background: #000000 !important;
+  color: #facc15 !important;
+}
+
+html.a11y-high-contrast *:focus-visible {
+  outline: 3px solid #facc15 !important;
+  outline-offset: 2px !important;
+}
+
+html.a11y-high-contrast .a11y-reading-guide {
+  background: rgba(250, 204, 21, 0.28) !important;
+  border-top: 3px solid #facc15 !important;
+  border-bottom: 3px solid #facc15 !important;
+}
+
+/* ---------------- RESPONSIVIDADE ---------------- */
+@media (max-width: 1024px) {
+  .a11y-panel-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .a11y-topbar,
+  .a11y-panel {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .a11y-panel-grid {
+    grid-template-columns: 1fr;
+  }
+  .a11y-audio-status {
+    margin-left: 0;
+    width: 100%;
+  }
+}
